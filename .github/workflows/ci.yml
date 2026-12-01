@@ -1,0 +1,27 @@
+name: Calculator CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build
+        run: |
+          mkdir -p dist
+          python -m zipapp app -o dist/calculator.pyz
+
+      - name: Test
+        run: python -m unittest -v test_calculator.py
